@@ -17,7 +17,7 @@
     </div>
     <div class="panel-body">
         <p>&raquo; Puedes ver la guía de usuario del módulo en el siguiente enlace : <a href="https://hosting.infoal.com/prestashop-modules/boxed-product-variants" target="_blank">https://hosting.infoal.com/prestashop-modules/boxed-product-variants</a></p>
-        <p>&raquo; Puedes descargar la última versión del módulo desde aquí : <a href="https://github.com/hostinginfoal/prestashop-boxed-product-variants/releases/latest/download/infoal_boxed_product_variants.zip" target="_blank">https://github.com/hostinginfoal/prestashop-boxed-product-variants/releases/latest/download/infoal_boxed_product_variants.zip</a></p>
+        <p>&raquo; Puedes descargar la última versión del módulo desde aquí : <a href="https://github.com/hostinginfoal/prestashop-boxed-product-variants/releases/latest/download/box_variants.zip" target="_blank">https://github.com/hostinginfoal/prestashop-boxed-product-variants/releases/latest/download/box_variants.zip</a></p>
         <p>&raquo; Si necesitas soporte puedes ponerte en contacto con nosotros, abriendo un ticket de soporte en el siguiente enlace : <a href="https://hosting.infoal.com/submitticket.php?step=2&deptid=1" target="_blank">https://hosting.infoal.com/submitticket.php?step=2&deptid=1</a></p>
     </div>
 </div>

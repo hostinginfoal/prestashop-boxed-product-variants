@@ -20,7 +20,7 @@ class Box_variants extends Module
     {
         $this->name = 'box_variants';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.1';
+        $this->version = '1.0.2';
         $this->author = 'InFoAL S.L.';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
@@ -39,7 +39,7 @@ class Box_variants extends Module
 
     public function install()
     {
-        $install_sql = dirname(__FILE__).'/sql/install.php';
+        $install_sql = dirname(__FILE__) . '/sql/install.php';
         if (file_exists($install_sql)) {
             include($install_sql);
         }
@@ -53,7 +53,7 @@ class Box_variants extends Module
 
     public function uninstall()
     {
-        include(dirname(__FILE__).'/sql/uninstall.php');
+        include(dirname(__FILE__) . '/sql/uninstall.php');
 
         return parent::uninstall() &&
             $this->uninstallTab();
@@ -68,14 +68,14 @@ class Box_variants extends Module
         foreach (Language::getLanguages(true) as $lang) {
             $tab->name[$lang['id_lang']] = $this->l('Infoal - Boxed Product Variants');
         }
-        $tab->id_parent = (int) Tab::getIdFromClassName('AdminCatalog');
+        $tab->id_parent = (int)Tab::getIdFromClassName('AdminCatalog');
         $tab->module = $this->name;
         return $tab->add();
     }
 
     public function uninstallTab()
     {
-        $id_tab = (int) Tab::getIdFromClassName('AdminBoxVariantsFamily');
+        $id_tab = (int)Tab::getIdFromClassName('AdminBoxVariantsFamily');
         if ($id_tab) {
             $tab = new Tab($id_tab);
             return $tab->delete();
@@ -93,8 +93,8 @@ class Box_variants extends Module
         // Forma unificada (PS 1.7/8.x) de inyectar hojas de estilo. Mejora de carga
         $this->context->controller->registerStylesheet(
             'module-boxvariants-style',
-            'modules/'.$this->name.'/views/css/front.css',
-            ['media' => 'all', 'priority' => 150]
+            'modules/' . $this->name . '/views/css/front.css',
+        ['media' => 'all', 'priority' => 150]
         );
     }
 
@@ -107,11 +107,14 @@ class Box_variants extends Module
     {
         if (isset($params['product'])) {
             $id_product = (int)$params['product']['id_product'];
-        } elseif (isset($params['id_product'])) {
+        }
+        elseif (isset($params['id_product'])) {
             $id_product = (int)$params['id_product'];
-        } elseif (Tools::getValue('id_product')) {
+        }
+        elseif (Tools::getValue('id_product')) {
             $id_product = (int)Tools::getValue('id_product');
-        } else {
+        }
+        else {
             return;
         }
 
@@ -121,19 +124,19 @@ class Box_variants extends Module
 
         // Solo procesar peticiones y BBDD si SI la plantilla no está actualmente en memoria Caché
         if (!$this->isCached($templateFile, $cacheId)) {
-            
+
             // Unificación de la consulta + Inclusión de MultiShop (+ id_shop) y link_rewrite
             $sql = '
                 SELECT f.id_product, f.custom_name, pl.name AS product_name, pl.link_rewrite
-                FROM `'._DB_PREFIX_.'box_variants_family_product` f
-                LEFT JOIN `'._DB_PREFIX_.'product_lang` pl 
+                FROM `' . _DB_PREFIX_ . 'box_variants_family_product` f
+                LEFT JOIN `' . _DB_PREFIX_ . 'product_lang` pl 
                     ON (f.id_product = pl.id_product 
-                    AND pl.id_lang = '.(int)$this->context->language->id.' 
-                    AND pl.id_shop = '.(int)$this->context->shop->id.')
+                    AND pl.id_lang = ' . (int)$this->context->language->id . ' 
+                    AND pl.id_shop = ' . (int)$this->context->shop->id . ')
                 WHERE f.id_family = (
                     SELECT id_family 
-                    FROM `'._DB_PREFIX_.'box_variants_family_product` 
-                    WHERE id_product = '.(int)$id_product.'
+                    FROM `' . _DB_PREFIX_ . 'box_variants_family_product` 
+                    WHERE id_product = ' . (int)$id_product . '
                 )
                 ORDER BY f.position ASC
             ';
@@ -147,14 +150,14 @@ class Box_variants extends Module
             $variants = [];
             // Usar contexto activo para el Link
             $link = $this->context->link;
-            
+
             foreach ($family_products as $fp) {
                 // Pasamos el rewrite URL evitando hacer una consulta SQL extra por producto (Problema N+1 solucionado)
                 $product_url = $link->getProductLink(
                     (int)$fp['id_product'],
                     $fp['link_rewrite']
                 );
-                
+
                 $variants[] = [
                     'id_product' => $fp['id_product'],
                     'name' => !empty($fp['custom_name']) ? $fp['custom_name'] : $fp['product_name'],
